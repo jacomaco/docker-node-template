@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .             # Säger åt Docker att använda Dockerfilen i samma mapp
+    volumes:
+      - .:/app           # "Live-mappning" så ändringar syns direkt (Dev-specifikt!)
+    ports:
+      - "3000:3000"
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
